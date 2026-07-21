@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+  @theme registers these as both real CSS variables (usable anywhere via
+  var(--color-primary)) AND generates matching utilities: bg-primary,
+  text-primary, border-primary, shadow-primary, bg-primary/30, etc.
+
+  This block defines the DEFAULT (pink) theme. Overrides for the other
+  three themes live below, as plain CSS keyed off [data-theme] — see the
+  explanation above for why that still works in v4.
+*/
+@theme {
+  --color-primary: #ff91a4;
+  --color-primary-dark: #d9647a;
+  --color-secondary: #f4c2c2;
+  --color-ink: #2a1620;
+  --color-ink-soft: #6b4652;
+  --color-bg-start: #fff1f3;
+  --color-bg-end: #f4c2c2;
+
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+
+  /* Registering this here auto-generates the `animate-float` utility. */
+  --animate-float: float 12s ease-in-out infinite;
+}
+
+/* Referenced by --animate-float above. Written at the top level (not
+   inside @theme) — keyframes don't need to live inside @theme, they just
+   need to exist somewhere in the stylesheet. */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 24px, 0) scale(1.05); }
+}
+
+/* ---- Theme overrides ---- */
+/* Same variable names, different values, scoped by [data-theme].
+   Because Tailwind's generated utilities reference var(--color-primary)
+   rather than a hardcoded value, flipping this attribute re-colors every
+   utility class using it — no per-component logic needed. */
+
+[data-theme='blue'] {
+  --color-primary: #566d7e;
+  --color-primary-dark: #3e505c;
+  --color-secondary: #87afc7;
+  --color-ink: #1e2a31;
+  --color-ink-soft: #4f6672;
+  --color-bg-start: #eaf1f4;
+  --color-bg-end: #87afc7;
+}
+
+[data-theme='green'] {
+  --color-primary: #32612d;
+  --color-primary-dark: #204020;
+  --color-secondary: #b2d3c2;
+  --color-ink: #16290f;
+  --color-ink-soft: #3f5a46;
+  --color-bg-start: #eef6f0;
+  --color-bg-end: #b2d3c2;
+}
+
+[data-theme='yellow'] {
+  --color-primary: #e7c27d;
+  --color-primary-dark: #b98f49;
+  --color-secondary: #fdefb2;
+  --color-ink: #4a360f;
+  --color-ink-soft: #8a6b34;
+  --color-bg-start: #fffbea;
+  --color-bg-end: #fdefb2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
