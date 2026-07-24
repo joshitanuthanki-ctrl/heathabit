@@ -10,7 +10,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'HeatHabit: Build habits that stick',
+  title: 'HeatHabit — Build habits that stick',
   description:
     'HeatHabit helps you build consistency, track your mood, and stay motivated with streaks, insights, and friendly competition.',
 }
@@ -20,5 +20,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="pink" className={poppins.variable}>
       <body className="bg-white font-sans text-ink antialiased">{children}</body>
     </html>
-  )
+  );
 }
